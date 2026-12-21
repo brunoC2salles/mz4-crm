@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fundo: #f6f2eb;
+  --color-papel: #fffdf9;
+  --color-linha: #e7ddcc;
+  --color-tinta: #1b130d;
+  --color-suave: #7a6a5a;
+  --color-carvalho: #b8875a;
+  --color-nogueira: #5e3d26;
+  --color-alerta: #a8402b;
+  --color-ok: #3f6b4a;
+  --font-disp: var(--f-display), "Arial Narrow", sans-serif;
+  --font-sans: var(--f-texto), system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+@layer components {
+  .titulo {
+    font-family: var(--font-disp);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .cartao {
+    background: var(--color-papel);
+    border: 1px solid var(--color-linha);
+    border-radius: 14px;
+  }
+
+  .rotulo {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-suave);
+    margin-bottom: 0.35rem;
+  }
+
+  .campo {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--color-linha);
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    font-size: 0.92rem;
+    color: var(--color-tinta);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .campo:focus {
+    outline: none;
+    border-color: var(--color-carvalho);
+    box-shadow: 0 0 0 3px rgb(184 135 90 / 0.18);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: var(--color-tinta);
+    color: #fff;
+    transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    white-space: nowrap;
+  }
+  .botao:hover {
+    background: var(--color-nogueira);
+  }
+  .botao:active {
+    transform: scale(0.98);
+  }
+  .botao:disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .botao-claro {
+    background: #fff;
+    color: var(--color-tinta);
+    border: 1px solid var(--color-linha);
+  }
+  .botao-claro:hover {
+    background: var(--color-fundo);
+  }
+  .botao-perigo {
+    background: #fff;
+    color: var(--color-alerta);
+    border: 1px solid #ebc9c0;
+  }
+  .botao-perigo:hover {
+    background: #fbeeea;
+  }
+
+  .selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--color-fundo);
+    color: var(--color-nogueira);
+  }
+
+  .tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .tabela th {
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-suave);
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid var(--color-linha);
+    white-space: nowrap;
+  }
+  .tabela td {
+    padding: 0.75rem 0.9rem;
+    border-bottom: 1px solid var(--color-linha);
+    vertical-align: middle;
+  }
+  .tabela tbody tr:hover {
+    background: #faf6ef;
+  }
+  .tabela tbody tr:last-child td {
+    border-bottom: 0;
+  }
+}
