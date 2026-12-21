@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { ADMIN_EMAIL, SUPABASE_ANON_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 
 /** Renova a sessão e só deixa passar o admin. Quem não está logado vai para /login. */
@@ -11,7 +11,7 @@ export async function proxy(request: NextRequest) {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(lista) {
+      setAll(lista: { name: string; value: string; options: CookieOptions }[]) {
         lista.forEach(({ name, value }) => request.cookies.set(name, value));
         response = NextResponse.next({ request });
         lista.forEach(({ name, value, options }) => response.cookies.set(name, value, options));

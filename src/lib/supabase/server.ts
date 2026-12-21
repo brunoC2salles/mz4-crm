@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { SUPABASE_ANON_KEY, SUPABASE_URL } from "./config";
 
 export async function supabaseServer() {
@@ -9,7 +9,7 @@ export async function supabaseServer() {
       getAll() {
         return store.getAll();
       },
-      setAll(lista) {
+      setAll(lista: { name: string; value: string; options: CookieOptions }[]) {
         try {
           lista.forEach(({ name, value, options }) => store.set(name, value, options));
         } catch {
