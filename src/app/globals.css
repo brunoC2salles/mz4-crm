@@ -151,3 +151,10 @@ h3 {
     border-bottom: 0;
   }
 }
+
+/* Celular: campos com 16px para o iPhone não dar zoom ao tocar */
+@media (max-width: 767px) {
+  .campo {
+    font-size: 16px;
+  }
+}

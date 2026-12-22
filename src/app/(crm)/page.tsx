@@ -12,9 +12,9 @@ type Dados = { leads: Lead[]; pedidos: PedidoComLead[]; lancamentos: Pick<Lancam
 
 function Kpi({ rotulo, valor, detalhe }: { rotulo: string; valor: string; detalhe?: string }) {
   return (
-    <div className="cartao p-5">
+    <div className="cartao p-4 md:p-5">
       <p className="rotulo">{rotulo}</p>
-      <p className="titulo text-4xl">{valor}</p>
+      <p className="titulo break-words text-[1.75rem] md:text-4xl">{valor}</p>
       {detalhe && <p className="mt-1.5 text-xs text-suave">{detalhe}</p>}
     </div>
   );

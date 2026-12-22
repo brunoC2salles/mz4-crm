@@ -118,7 +118,7 @@ export default function Contabilidade() {
 
       {erro && <p className="mb-4 text-sm text-alerta">{erro}</p>}
 
-      <div className="cartao overflow-x-auto">
+      <div className="cartao hidden overflow-x-auto md:block">
         <table className="tabela">
           <thead>
             <tr>
@@ -154,6 +154,34 @@ export default function Contabilidade() {
             ))}
           </tbody>
         </table>
+        {!carregando && doMes.length === 0 && <p className="px-4 py-10 text-center text-sm text-suave">Nenhum lançamento neste mês.</p>}
+        {carregando && <p className="px-4 py-10 text-center text-sm text-suave">Carregando...</p>}
+      </div>
+
+      {/* Celular: lista */}
+      <div className="cartao divide-y divide-linha md:hidden">
+        {doMes.map((l) => (
+          <div key={l.id} className="flex items-start justify-between gap-3 px-4 py-3">
+            <div className="min-w-0">
+              <p className="font-medium leading-snug">{l.descricao}</p>
+              <p className="mt-0.5 text-xs text-suave">
+                {data(l.data)}
+                {l.categoria ? ` · ${l.categoria}` : ""} · {l.origem === "asaas" ? "Asaas" : "Manual"}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col items-end gap-1">
+              <span className={`whitespace-nowrap font-semibold ${l.tipo === "entrada" ? "text-ok" : "text-alerta"}`}>
+                {l.tipo === "entrada" ? "+ " : "− "}
+                {moeda(l.valor)}
+              </span>
+              {l.origem === "manual" && (
+                <button className="text-xs text-suave hover:text-alerta" onClick={() => excluir(l)}>
+                  Excluir
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
         {!carregando && doMes.length === 0 && <p className="px-4 py-10 text-center text-sm text-suave">Nenhum lançamento neste mês.</p>}
         {carregando && <p className="px-4 py-10 text-center text-sm text-suave">Carregando...</p>}
       </div>

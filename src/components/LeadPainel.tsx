@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase/client";
 import { ETAPAS, PAGAMENTO, STATUS_PEDIDO, type Etapa, type StatusPedido } from "@/lib/etapas";
 import { data as fmtData, dataHora, lerValor, linkWhatsApp, moeda, telefoneBonito } from "@/lib/formato";
 import type { Lead, Pedido } from "@/lib/tipos";
+import { exportarPedidosPdf } from "@/lib/pdfPedidos";
 
 type Props = {
   /** null = novo lead */
@@ -170,7 +171,7 @@ export function LeadPainel({ lead, aberto, etapaInicial = "novo_lead", onFechar,
   return (
     <div className="fixed inset-0 z-50 flex justify-end">
       <button aria-label="Fechar" className="absolute inset-0 bg-tinta/30" onClick={onFechar} />
-      <section className="relative flex h-full w-full max-w-xl flex-col bg-papel shadow-2xl">
+      <section className="relative flex h-dvh w-full max-w-xl flex-col bg-papel shadow-2xl">
         <header className="flex items-center justify-between gap-3 border-b border-linha px-5 py-4 md:px-7">
           <div className="min-w-0">
             <h2 className="titulo truncate text-3xl">{lead ? lead.nome : "Novo lead"}</h2>
@@ -269,9 +270,17 @@ export function LeadPainel({ lead, aberto, etapaInicial = "novo_lead", onFechar,
                           {p.prazo && ` · prazo ${fmtData(p.prazo)}`}
                         </p>
                       </div>
-                      <button onClick={() => excluirPedido(p.id)} className="text-xs text-suave hover:text-alerta">
-                        Excluir
-                      </button>
+                      <div className="flex shrink-0 items-center gap-3">
+                        <button
+                          onClick={() => exportarPedidosPdf([p.id]).catch(() => setAviso("Não foi possível gerar o PDF."))}
+                          className="text-xs font-medium text-tinta underline-offset-2 hover:underline"
+                        >
+                          Baixar PDF
+                        </button>
+                        <button onClick={() => excluirPedido(p.id)} className="text-xs text-suave hover:text-alerta">
+                          Excluir
+                        </button>
+                      </div>
                     </div>
                     <div className="mt-3 flex flex-wrap items-center gap-2">
                       <select
@@ -343,7 +352,7 @@ export function LeadPainel({ lead, aberto, etapaInicial = "novo_lead", onFechar,
           )}
         </div>
 
-        <footer className="flex items-center justify-between gap-3 border-t border-linha px-5 py-4 md:px-7">
+        <footer className="flex items-center justify-between gap-3 border-t border-linha px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:px-7">
           {lead ? (
             <button onClick={excluir} className="botao botao-perigo">
               Excluir lead

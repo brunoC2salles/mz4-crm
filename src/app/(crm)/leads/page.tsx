@@ -96,7 +96,7 @@ export default function Leads() {
       </Cabecalho>
 
       <div className="mb-4 flex flex-wrap gap-2">
-        <input className="campo max-w-xs" placeholder="Buscar por nome, telefone ou e-mail" value={busca} onChange={(e) => setBusca(e.target.value)} />
+        <input className="campo md:max-w-xs" placeholder="Buscar por nome, telefone ou e-mail" value={busca} onChange={(e) => setBusca(e.target.value)} />
         <select className="campo w-auto" value={filtro} onChange={(e) => setFiltro(e.target.value as Etapa | "todas")}>
           <option value="todas">Todas as etapas</option>
           {ETAPAS.map((e) => (
@@ -131,7 +131,7 @@ export default function Leads() {
 
       {erro && <p className="mb-4 text-sm text-alerta">{erro}</p>}
 
-      <div className="cartao overflow-x-auto">
+      <div className="cartao hidden overflow-x-auto md:block">
         <table className="tabela">
           <thead>
             <tr>
@@ -172,6 +172,38 @@ export default function Leads() {
           </tbody>
         </table>
         {!carregando && visiveis.length === 0 && <p className="px-4 py-10 text-center text-sm text-suave">Nenhum lead encontrado.</p>}
+        {carregando && <p className="px-4 py-10 text-center text-sm text-suave">Carregando...</p>}
+      </div>
+
+      {/* Celular: cartões */}
+      <div className="flex flex-col gap-3 md:hidden">
+        {visiveis.length > 0 && (
+          <label className="flex items-center gap-2 px-1 text-sm text-suave">
+            <input type="checkbox" checked={todosMarcados} onChange={alternarTodos} className="h-4 w-4 accent-[#1b130d]" />
+            Selecionar todos
+          </label>
+        )}
+        {visiveis.map((l) => (
+          <article key={l.id} className="cartao flex items-start gap-3 p-4">
+            <input type="checkbox" checked={marcados.has(l.id)} onChange={() => alternar(l.id)} aria-label={`Selecionar ${l.nome}`} className="mt-1 h-4 w-4 shrink-0 accent-[#1b130d]" />
+            <button className="min-w-0 flex-1 text-left" onClick={() => setAberto({ lead: l })}>
+              <p className="font-medium leading-snug">{l.nome}</p>
+              <p className="mt-0.5 text-sm text-suave">{telefoneBonito(l.telefone)}</p>
+              {l.tipo_peca && <p className="mt-1 text-xs text-nogueira">{l.tipo_peca}</p>}
+              <span className="selo mt-2">
+                <span className="h-1.5 w-1.5 rounded-full" style={{ background: corEtapa(l.status) }} />
+                {nomeEtapa(l.status)}
+              </span>
+            </button>
+            <div className="flex shrink-0 flex-col items-end gap-2">
+              {l.orcamento != null && <span className="text-sm font-semibold">{moeda(l.orcamento)}</span>}
+              <a href={linkWhatsApp(l.telefone)} target="_blank" rel="noopener noreferrer" className="rounded-md bg-[#e3efe5] px-2 py-1 text-xs font-semibold text-ok">
+                WhatsApp
+              </a>
+            </div>
+          </article>
+        ))}
+        {!carregando && visiveis.length === 0 && <p className="cartao px-4 py-10 text-center text-sm text-suave">Nenhum lead encontrado.</p>}
         {carregando && <p className="px-4 py-10 text-center text-sm text-suave">Carregando...</p>}
       </div>
 
