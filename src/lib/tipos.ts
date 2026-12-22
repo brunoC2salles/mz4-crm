@@ -8,6 +8,7 @@ export type Lead = {
   telefone: string;
   email: string | null;
   mensagem: string | null;
+  tipo_peca: string | null;
   origem: string;
   status: Etapa;
   endereco_entrega: string | null;

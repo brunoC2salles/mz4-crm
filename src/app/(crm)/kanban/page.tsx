@@ -25,6 +25,7 @@ function Cartao({ lead, fantasma = false }: { lead: Lead; fantasma?: boolean }) 
     <div className={`rounded-xl border border-linha bg-white p-3.5 shadow-[0_1px_0_rgb(27_19_13/0.04)] ${fantasma ? "rotate-2 shadow-xl" : ""}`}>
       <p className="font-medium leading-snug">{lead.nome}</p>
       <p className="mt-1 text-xs text-suave">{telefoneBonito(lead.telefone)}</p>
+      {lead.tipo_peca && <p className="mt-1.5 text-xs text-nogueira">{lead.tipo_peca}</p>}
       {lead.orcamento != null && <p className="mt-2 text-sm font-semibold text-nogueira">{moeda(lead.orcamento)}</p>}
     </div>
   );

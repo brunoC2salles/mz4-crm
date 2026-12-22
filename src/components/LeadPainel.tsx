@@ -232,6 +232,12 @@ export function LeadPainel({ lead, aberto, etapaInicial = "novo_lead", onFechar,
                 ))}
               </select>
             </div>
+            {lead?.tipo_peca && (
+              <div className="col-span-2">
+                <span className="rotulo">Tipo de peça que procura</span>
+                <p className="rounded-[10px] bg-fundo px-3 py-2.5 text-sm">{lead.tipo_peca}</p>
+              </div>
+            )}
             {lead?.mensagem && (
               <div className="col-span-2">
                 <span className="rotulo">Mensagem enviada pelo site</span>
