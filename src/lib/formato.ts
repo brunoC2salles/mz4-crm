@@ -46,12 +46,14 @@ export function diasAte(iso: string) {
 
 export function linkWhatsApp(telefone: string) {
   let d = telefone.replace(/\D/g, "");
-  if (d.length === 10 || d.length === 11) d = `55${d}`;
+  /* "+" na frente: o número já traz o código do país */
+  if (!telefone.trim().startsWith("+") && (d.length === 10 || d.length === 11)) d = `55${d}`;
   return `https://wa.me/${d}`;
 }
 
 export function telefoneBonito(telefone: string) {
   let d = telefone.replace(/\D/g, "");
+  if (telefone.trim().startsWith("+") && !d.startsWith("55")) return `+${d}`;
   if (d.startsWith("55") && d.length > 11) d = d.slice(2);
   if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
   if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
